@@ -1,2 +1,43 @@
-<h1>Welcome</h1>
-<p>Select language and mood to start.</p>
+<section class="welcome">
+  <h1>Choose language & mood</h1>
+  <p>Select one option to start the simulated interview.</p>
+
+  <div class="matrix" role="grid" aria-label="Language and mood selection">
+    <div class="col-header">English</div>
+    <div class="col-header">German</div>
+
+    <button
+      type="button"
+      class="tile"
+      (click)="start({ lang: 'en', mood: 'happy' })"
+      aria-label="Start chat in English, happy mood"
+    >
+      <div class="tile-subtitle">happy</div>
+    </button>
+    <button
+      type="button"
+      class="tile"
+      (click)="start({ lang: 'de', mood: 'happy' })"
+      aria-label="Start chat in German, happy mood"
+    >
+      <div class="tile-subtitle">happy</div>
+    </button>
+
+    <button
+      type="button"
+      class="tile"
+      (click)="start({ lang: 'en', mood: 'sad' })"
+      aria-label="Start chat in English, sad mood"
+    >
+      <div class="tile-subtitle">sad</div>
+    </button>
+    <button
+      type="button"
+      class="tile"
+      (click)="start({ lang: 'de', mood: 'sad' })"
+      aria-label="Start chat in German, sad mood"
+    >
+      <div class="tile-subtitle">sad</div>
+    </button>
+  </div>
+</section>
