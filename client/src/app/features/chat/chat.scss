@@ -23,12 +23,12 @@
 
 .bubble.user {
   align-self: flex-end;
-    background: var(--primary);
+  background: var(--primary);
   color: white;
 }
 
 .bubble.assistant {
-    background: #ecfeff;
+  background: #ecfeff;
   align-self: flex-start;
   color: var(--text);
 }
@@ -57,7 +57,7 @@ button {
   background: var(--primary);
   cursor: pointer;
   font: inherit;
-  color:white;
+  color: white;
 }
 
 button:hover {
