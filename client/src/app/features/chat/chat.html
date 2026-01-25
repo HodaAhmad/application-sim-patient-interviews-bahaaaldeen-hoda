@@ -1,2 +1,32 @@
-<h1>Chat</h1>
-<p>Chat page placeholder.</p>
+<section class="chat">
+  <div class="messages" aria-label="Chat messages">
+    @for (msg of session.messages(); track msg.createdAt) {
+      <div
+        class="bubble"
+        [class.user]="msg.role === 'user'"
+        [class.assistant]="msg.role === 'assistant'"
+      >
+        {{ msg.content }}
+      </div>
+    }
+
+    @if (session.isLoading()) {
+      <div class="bubble assistant typing">Typing…</div>
+    }
+
+    @if (session.error()) {
+      <div class="error">{{ session.error() }}</div>
+    }
+  </div>
+
+  <form class="composer" (submit)="$event.preventDefault(); send()">
+    <input
+      type="text"
+      [value]="input()"
+      (input)="input.set($any($event.target).value)"
+      placeholder="Type a message…"
+      aria-label="Message input"
+    />
+    <button type="submit" [disabled]="!input().trim() || session.isLoading()">Send</button>
+  </form>
+</section>

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { ChatSessionService } from '../../core/services/chat-session.service';
 
 @Component({
   selector: 'app-header',
@@ -9,8 +10,10 @@ import { Router } from '@angular/router';
 })
 export class Header {
   private readonly router = inject(Router);
+  private readonly chatSession = inject(ChatSessionService);
 
   goHome(): void {
+    this.chatSession.stopSession();
     void this.router.navigateByUrl('/');
   }
 }
