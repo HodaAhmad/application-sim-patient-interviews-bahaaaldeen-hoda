@@ -13,7 +13,8 @@ export class Header {
   private readonly chatSession = inject(ChatSessionService);
 
   goHome(): void {
+    const hadSession = this.chatSession.messages().length > 0;
     this.chatSession.stopSession();
-    void this.router.navigateByUrl('/');
+    void this.router.navigate(['/'], { queryParams: hadSession ? { ended: 1 } : {} });
   }
 }

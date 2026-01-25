@@ -2,6 +2,9 @@
   <h1>Choose language & mood</h1>
   <p>Select one option to start the simulated interview.</p>
 
+  @if (showEndedBanner()) {
+    <div class="banner">Session ended.</div>
+  }
   <div class="matrix" role="grid" aria-label="Language and mood selection">
     <div class="col-header">English</div>
     <div class="col-header">German</div>

@@ -1,60 +1,83 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import type { ChatMessage } from '../models/chat-message';
 import type { Lang, Mood } from '../models/chat-selection';
 
 @Injectable({ providedIn: 'root' })
 export class ChatSessionService {
+  private readonly http = inject(HttpClient);
+
   readonly messages = signal<ChatMessage[]>([]);
   readonly isLoading = signal(false);
   readonly error = signal<string | null>(null);
 
+  private lang!: Lang;
+  private mood!: Mood;
+
+  readonly showThinking = signal(false);
+
+  //start
   startSession(lang: Lang, mood: Mood): void {
-    // reset state
+    this.lang = lang;
+    this.mood = mood;
+
     this.messages.set([]);
     this.error.set(null);
-    this.isLoading.set(true);
 
-    // mock first message
-    const first = this.mockAssistantFirstMessage(lang, mood);
-    this.messages.set([{ role: 'assistant', content: first, createdAt: Date.now() }]);
-    this.isLoading.set(false);
+    // First assistant message
+    this.sendToApi([]);
   }
 
+  //message sending
   sendUserMessage(text: string): void {
     const content = text.trim();
     if (!content) return;
 
-    this.error.set(null);
     this.messages.update((prev) => [...prev, { role: 'user', content, createdAt: Date.now() }]);
 
-    // mock assistant response
-    this.isLoading.set(true);
-    const reply = this.mockAssistantReply();
-    this.messages.update((prev) => [
-      ...prev,
-      { role: 'assistant', content: reply, createdAt: Date.now() },
-    ]);
-    this.isLoading.set(false);
+    this.sendToApi(this.messages());
   }
 
+  //end session
   stopSession(): void {
     this.messages.set([]);
-    this.isLoading.set(false);
     this.error.set(null);
+    this.isLoading.set(false);
+    this.showThinking.set(false);
   }
 
-  private mockAssistantFirstMessage(lang: Lang, mood: Mood): string {
-    if (lang === 'de') {
-      return mood === 'happy'
-        ? 'Hallo! Schön, dass du da bist. Wie kann ich dir heute helfen?'
-        : 'Hallo… Wie kann ich dir helfen?';
-    }
-    return mood === 'happy'
-      ? "Hi! I'm glad you're here. How can I help you today?"
-      : 'Hi… How can I help you?';
-  }
+  //API call
+  private sendToApi(messages: ChatMessage[]): void {
+    this.isLoading.set(true);
+    this.error.set(null);
 
-  private mockAssistantReply(): string {
-    return 'Got it. Tell me a bit more about that.';
+    const thinkingTimer = setTimeout(() => {
+      if (this.isLoading()) this.showThinking.set(true);
+    }, 200);
+
+    this.http
+      .post<{ reply: string }>('http://localhost:3001/api/chat', {
+        messages: messages.map(({ role, content }) => ({ role, content })),
+        lang: this.lang,
+        mood: this.mood,
+      })
+      .subscribe({
+        next: (res) => {
+          clearTimeout(thinkingTimer);
+          this.showThinking.set(false);
+
+          this.messages.update((prev) => [
+            ...prev,
+            { role: 'assistant', content: res.reply, createdAt: Date.now() },
+          ]);
+          this.isLoading.set(false);
+        },
+        error: () => {
+          clearTimeout(thinkingTimer);
+          this.showThinking.set(false);
+          this.error.set('Something went wrong.');
+          this.isLoading.set(false);
+        },
+      });
   }
 }

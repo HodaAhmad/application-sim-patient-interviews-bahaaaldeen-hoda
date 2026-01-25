@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ChatSessionService } from '../../core/services/chat-session.service';
 import { isLang, isMood } from '../../core/utils/chat-selection.utils';
@@ -25,12 +25,26 @@ export class Chat {
     return isMood(v) ? v : 'happy';
   });
 
+  @ViewChild('bottom') bottom?: ElementRef<HTMLElement>;
+
   constructor() {
-    // auto-start session when entering chat
+    // 1) auto-start session when entering chat
     effect(() => {
       const lang = this.lang();
       const mood = this.mood();
       this.session.startSession(lang, mood);
+    });
+
+    // 2) auto-scroll when messages change
+    effect(() => {
+      void this.session.messages().length;
+
+      queueMicrotask(() => {
+        this.bottom?.nativeElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'end',
+        });
+      });
     });
   }
 
