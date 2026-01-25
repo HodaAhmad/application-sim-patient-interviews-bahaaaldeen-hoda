@@ -6,3 +6,27 @@
   font: inherit;
   font-weight: 600;
 }
+
+.header-bar{
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 10px 0px 10px 16px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

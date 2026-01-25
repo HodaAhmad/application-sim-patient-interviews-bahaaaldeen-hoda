@@ -1,8 +1,33 @@
-<div class="app-shell">
-  <app-sidebar class="sidebar"></app-sidebar>
+<div
+  class="app-shell"
+  [class.is-collapsed]="collapsed()"
+  [class.mobile-open]="mobileNavOpen()"
+>
+  <!-- Sidebar desktop-->
+  <aside class="sidebar-shell" aria-label="Sidebar">
+    <app-sidebar class="sidebar"></app-sidebar>
+
+    <button
+      type="button"
+      class="collapse-btn"
+      (click)="toggleCollapsed()"
+      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    >
+      <span class="chev" [class.right]="collapsed()">‹</span>
+    </button>
+  </aside>
+
+  <!-- mbile -->
+  <button
+    type="button"
+    class="backdrop"
+    (click)="closeMobileNav()"
+    aria-label="Close navigation"
+    tabindex="-1"
+  ></button>
 
   <div class="main">
-    <app-header class="header"></app-header>
+    <app-header class="header" (openNav)="openMobileNav()"></app-header>
 
     <main class="content">
       <router-outlet></router-outlet>

@@ -3,7 +3,6 @@
   grid-template-rows: 1fr auto;
   gap: 14px;
   height: calc(100vh - 120px); // rough: header + padding
-  max-width: 900px;
 }
 
 .messages {
@@ -18,17 +17,20 @@
   max-width: 70%;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid #e6e6e6;
   background: #fff;
   white-space: pre-wrap;
 }
 
 .bubble.user {
   align-self: flex-end;
+    background: var(--primary);
+  color: white;
 }
 
 .bubble.assistant {
+    background: #ecfeff;
   align-self: flex-start;
+  color: var(--text);
 }
 
 .typing {
@@ -44,17 +46,22 @@
 input {
   padding: 12px 12px;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   font: inherit;
 }
 
 button {
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid #ddd;
-  background: #fff;
+  border: 1px solid var(--border);
+  background: var(--primary);
   cursor: pointer;
   font: inherit;
+  color:white;
+}
+
+button:hover {
+  background: var(--primary-600);
 }
 
 button:disabled {
