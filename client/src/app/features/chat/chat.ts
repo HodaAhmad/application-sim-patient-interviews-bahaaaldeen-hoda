@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ChatSessionService } from '../../core/services/chat-session.service';
-import type { Lang, Mood } from '../../core/models/chat-selection';
+import { isLang, isMood } from '../../core/utils/chat-selection.utils';
 
 @Component({
   selector: 'app-chat',
@@ -15,8 +15,15 @@ export class Chat {
 
   readonly input = signal('');
 
-  readonly lang = computed(() => this.route.snapshot.paramMap.get('lang') as Lang);
-  readonly mood = computed(() => this.route.snapshot.paramMap.get('mood') as Mood);
+  readonly lang = computed(() => {
+    const v = this.route.snapshot.paramMap.get('lang');
+    return isLang(v) ? v : 'en';
+  });
+
+  readonly mood = computed(() => {
+    const v = this.route.snapshot.paramMap.get('mood');
+    return isMood(v) ? v : 'happy';
+  });
 
   constructor() {
     // auto-start session when entering chat
