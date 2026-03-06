@@ -1,0 +1,59 @@
+<section class="welcome">
+  <div class="welcome-card">
+    <div class="welcome-head">
+      <h1>Choose language & mood</h1>
+      <p>Select one option to start the simulated interview.</p>
+    </div>
+
+    <div class="matrix" role="grid" aria-label="Language and mood selection">
+      <div class="col-header">
+        <span class="col-pill">English 🇬🇧</span>
+      </div>
+      <div class="col-header">
+        <span class="col-pill">German 🇩🇪</span>
+      </div>
+
+      <button
+        type="button"
+        class="tile lang-en mood-happy"
+        (click)="start({ lang: 'en', mood: 'happy' })"
+        aria-label="Start chat in English, happy mood"
+      >
+        <div class="mode">Happy</div>
+      </button>
+
+      <button
+        type="button"
+        class="tile lang-de mood-happy"
+        (click)="start({ lang: 'de', mood: 'happy' })"
+        aria-label="Start chat in German, happy mood"
+      >
+        <div class="mode">Happy</div>
+      </button>
+
+      <button
+        type="button"
+        class="tile lang-en mood-sad"
+        (click)="start({ lang: 'en', mood: 'sad' })"
+        aria-label="Start chat in English, sad mood"
+      >
+        <div class="mode">Sad</div>
+      </button>
+
+      <button
+        type="button"
+        class="tile lang-de mood-sad"
+        (click)="start({ lang: 'de', mood: 'sad' })"
+        aria-label="Start chat in German, sad mood"
+      >
+        <div class="mode">Sad</div>
+      </button>
+    </div>
+
+    <div class="banner-container">
+      @if (showEndedBanner()) {
+        <div class="banner" role="status">Session ended.</div>
+      }
+    </div>
+  </div>
+</section>
